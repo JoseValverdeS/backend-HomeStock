@@ -1,0 +1,27 @@
+services:
+  - type: web
+    name: homestock-backend
+    env: docker
+    region: virginia
+    plan: free
+    autoDeploy: true
+
+    # Docker build (proyecto en la raíz del repo)
+    # En Render UI, usa Root Directory vacío
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+
+    # Health check mediante Spring Boot Actuator
+    healthCheckPath: /actuator/health
+
+    envVars:
+      # Usa la URL JDBC completa: jdbc:postgresql://HOST:PORT/DB?sslmode=require
+      - key: SPRING_DATASOURCE_URL
+        sync: false
+      - key: SPRING_DATASOURCE_USERNAME
+        sync: false
+      - key: SPRING_DATASOURCE_PASSWORD
+        sync: false
+      # Perfil recomendado para producción
+      - key: SPRING_PROFILES_ACTIVE
+        value: prod
